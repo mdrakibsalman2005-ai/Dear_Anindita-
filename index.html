@@ -1,0 +1,808 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#75406b">
+
+<title>For My Lokkhi ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  background: linear-gradient(
+    180deg,
+    #19183f 0%,
+    #75406b 35%,
+    #e98672 70%,
+    #ffc58d 100%
+  );
+}
+
+.scene {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 15px 100px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* SUN */
+
+.sun {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: #ffe2a0;
+  box-shadow: 0 0 100px 35px #ffb078;
+  animation: sunGlow 4s infinite alternate;
+}
+
+@keyframes sunGlow {
+  to {
+    box-shadow: 0 0 130px 55px #ffbd86;
+  }
+}
+
+/* CARD */
+
+.content {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 530px;
+  padding: 35px 23px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 28px;
+  background: rgba(255,255,255,.14);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 50px rgba(30,15,45,.3);
+  animation: entrance 1.5s ease;
+}
+
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.tag {
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: #ffe4c4;
+}
+
+h1 {
+  font-size: clamp(38px, 9vw, 58px);
+  margin: 16px 0;
+  color: #fff1d9;
+  text-shadow: 0 0 20px #ffb4b4;
+  animation: titleGlow 3s infinite alternate;
+}
+
+@keyframes titleGlow {
+  to {
+    text-shadow: 0 0 30px #ffb4d5;
+  }
+}
+
+.divider {
+  width: 65px;
+  height: 3px;
+  background: #ffe0a5;
+  margin: 20px auto;
+  border-radius: 10px;
+}
+
+/* SLIDESHOW */
+
+.slideshow {
+  position: relative;
+  min-height: 175px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  padding: 12px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.8;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s ease, transform 1s ease;
+  pointer-events: none;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* BUTTONS */
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  min-height: 65px;
+  margin-top: 15px;
+}
+
+button {
+  border: none;
+  padding: 13px 25px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.yes {
+  background: #fff0ca;
+  color: #a0446a;
+  box-shadow: 0 5px 20px rgba(255,220,190,.3);
+}
+
+.yes:hover {
+  transform: scale(1.1);
+}
+
+.no {
+  background: rgba(255,255,255,.2);
+  border: 1px solid white;
+  color: white;
+  position: relative;
+}
+
+/* MUSIC CONTROLS */
+
+.controls {
+  position: fixed;
+  top: 15px;
+  right: 12px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.controls button {
+  padding: 10px 15px;
+  color: white;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(255,255,255,.5);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+}
+
+/* RESULT */
+
+.result {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.2);
+  line-height: 1.9;
+  animation: entrance .6s ease;
+}
+
+.choice-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: white;
+  text-decoration: underline;
+  font-size: 13px;
+}
+
+/* OCEAN WAVES */
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 105px;
+  background: rgba(35,105,145,.45);
+  border-radius: 45% 45% 0 0;
+  animation: waveMove 9s linear infinite;
+}
+
+.wave.two {
+  height: 75px;
+  bottom: 12px;
+  background: rgba(35,135,160,.35);
+  animation-duration: 13s;
+  animation-direction: reverse;
+}
+
+@keyframes waveMove {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* FLOATING PARTICLES */
+
+.particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 3;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: .9;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(40deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  position: absolute;
+  bottom: 22px;
+  z-index: 6;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+@media(max-width:480px) {
+  .content {
+    padding: 28px 17px;
+  }
+
+  .slide {
+    font-size: 19px;
+  }
+
+  .sun {
+    width: 110px;
+    height: 110px;
+  }
+
+  .slideshow {
+    min-height: 175px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .slide {
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO BUTTONS -->
+
+<div class="controls">
+
+  <button id="musicBtn" onclick="toggleMusic()">
+    🎵 Music OFF
+  </button>
+
+  <button id="seaBtn" onclick="toggleSeaSound()">
+    🌊 Sea OFF
+  </button>
+
+</div>
+
+<div class="scene">
+
+  <div class="sun"></div>
+
+  <div class="content">
+
+    <div class="tag">
+      A LITTLE SURPRISE FOR YOU
+    </div>
+
+    <h1>My Lokkhi ❤️</h1>
+
+    <p>
+      Somewhere between the sunset and the sea,
+      I have a little surprise for you...
+    </p>
+
+    <div class="divider"></div>
+
+    <!-- TEXT SLIDESHOW -->
+
+    <div class="slideshow" id="slideshow">
+
+      <div class="slide active">
+        🌅 Every sunset is beautiful,
+        but some moments are more special.
+      </div>
+
+      <div class="slide">
+        ❤️ My Lokkhi, I have a little dream...
+      </div>
+
+      <div class="slide">
+        🌊 Walking beside the sea,
+        watching the beautiful sunset together.
+      </div>
+
+      <div class="slide">
+        🥺 I don't just want to visit Cox's Bazar; I want to make beautiful memories there with you. Will you take me with you? Please! ❤️🥺
+        <br>
+        Please Please Please!
+      </div>
+
+      <div class="slide">
+        💕 Let's create a beautiful memory
+        together!
+      </div>
+
+    </div>
+
+    <!-- RESPONSE BUTTONS -->
+
+    <div class="buttons">
+
+      <button class="yes" onclick="sayYes()">
+        YES! ❤️
+      </button>
+
+      <button class="no" id="noBtn">
+        NO 🙈
+      </button>
+
+    </div>
+
+    <a class="choice-link" href="#"
+       onclick="sayNo(); return false;">
+      I'd rather not ❤️
+    </a>
+
+    <div class="result" id="result"></div>
+
+  </div>
+
+  <div class="wave"></div>
+  <div class="wave two"></div>
+
+  <div class="footer">
+    MADE WITH ❤️ JUST FOR MY LOKKHI
+  </div>
+
+</div>
+
+<script>
+
+/* ==================================
+   FLOATING HEARTS AND SPARKLES
+================================== */
+
+function createParticle() {
+
+  const particle = document.createElement("div");
+
+  particle.className = "particle";
+
+  const items = ["❤️","💕","💗","💖","✨","🌸"];
+
+  particle.textContent =
+    items[Math.floor(Math.random() * items.length)];
+
+  particle.style.left = Math.random() * 100 + "vw";
+  particle.style.bottom = "-30px";
+  particle.style.fontSize =
+    (15 + Math.random() * 20) + "px";
+
+  const duration = 6 + Math.random() * 6;
+
+  particle.style.animationDuration = duration + "s";
+
+  document.body.appendChild(particle);
+
+  setTimeout(() => particle.remove(), duration * 1000);
+}
+
+setInterval(createParticle, 500);
+
+
+/* ==================================
+   TEXT SLIDESHOW
+================================== */
+
+const slides = document.querySelectorAll(".slide");
+
+let currentSlide = 0;
+
+let slideshowTimer = setInterval(showNextSlide, 4500);
+
+function showNextSlide() {
+
+  slides[currentSlide].classList.remove("active");
+
+  currentSlide =
+    (currentSlide + 1) % slides.length;
+
+  slides[currentSlide].classList.add("active");
+}
+
+
+/* ==================================
+   AUDIO CONTEXT
+================================== */
+
+let audioContext = null;
+
+function getAudioContext() {
+
+  if (!audioContext) {
+
+    const AudioCtx =
+      window.AudioContext ||
+      window.webkitAudioContext;
+
+    if (!AudioCtx) return null;
+
+    audioContext = new AudioCtx();
+  }
+
+  return audioContext;
+}
+
+async function prepareAudio() {
+
+  const ctx = getAudioContext();
+
+  if (!ctx) return null;
+
+  if (ctx.state === "suspended") {
+    await ctx.resume();
+  }
+
+  return ctx;
+}
+
+
+/* ==================================
+   ORIGINAL ROMANTIC BACKGROUND MUSIC
+================================== */
+
+let musicPlaying = false;
+let musicTimer = null;
+let noteIndex = 0;
+let masterGain = null;
+
+const melody = [
+  261.63, 329.63, 392.00, 329.63,
+  293.66, 349.23, 440.00, 349.23,
+  261.63, 329.63, 392.00, 493.88,
+  440.00, 392.00, 349.23, 329.63
+];
+
+function playNote() {
+
+  if (!musicPlaying || !audioContext) return;
+
+  const now = audioContext.currentTime;
+
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = "sine";
+
+  osc.frequency.value =
+    melody[noteIndex % melody.length];
+
+  gain.gain.setValueAtTime(0.0001, now);
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.04, now + 0.2
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001, now + 1.5
+  );
+
+  osc.connect(gain);
+  gain.connect(masterGain);
+
+  osc.start(now);
+  osc.stop(now + 1.6);
+
+  noteIndex++;
+}
+
+async function toggleMusic() {
+
+  const btn = document.getElementById("musicBtn");
+
+  try {
+
+    if (!musicPlaying) {
+
+      const ctx = await prepareAudio();
+
+      if (!ctx) {
+        btn.textContent = "Audio unavailable";
+        return;
+      }
+
+      if (!masterGain) {
+
+        masterGain = ctx.createGain();
+
+        masterGain.gain.value = 0.7;
+
+        masterGain.connect(ctx.destination);
+      }
+
+      musicPlaying = true;
+
+      playNote();
+
+      musicTimer = setInterval(playNote, 650);
+
+      btn.textContent = "🎵 Music ON";
+
+    } else {
+
+      musicPlaying = false;
+
+      clearInterval(musicTimer);
+
+      btn.textContent = "🎵 Music OFF";
+    }
+
+  } catch(error) {
+
+    btn.textContent = "🎵 Tap to retry";
+
+  }
+}
+
+
+/* ==================================
+   OCEAN WAVE SOUND EFFECT
+================================== */
+
+let seaPlaying = false;
+
+let seaSource = null;
+let seaGain = null;
+let seaLFO = null;
+let seaLFOGain = null;
+
+async function toggleSeaSound() {
+
+  const btn = document.getElementById("seaBtn");
+
+  try {
+
+    if (!seaPlaying) {
+
+      const ctx = await prepareAudio();
+
+      if (!ctx) {
+        btn.textContent = "Audio unavailable";
+        return;
+      }
+
+      const length = ctx.sampleRate * 4;
+
+      const buffer = ctx.createBuffer(
+        1, length, ctx.sampleRate
+      );
+
+      const data = buffer.getChannelData(0);
+
+      for (let i = 0; i < length; i++) {
+
+        data[i] = Math.random() * 2 - 1;
+
+      }
+
+      seaSource = ctx.createBufferSource();
+
+      seaSource.buffer = buffer;
+      seaSource.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+
+      filter.type = "lowpass";
+      filter.frequency.value = 500;
+
+      seaGain = ctx.createGain();
+
+      seaGain.gain.value = 0.10;
+
+      seaLFO = ctx.createOscillator();
+
+      seaLFOGain = ctx.createGain();
+
+      seaLFO.frequency.value = 0.12;
+
+      seaLFOGain.gain.value = 0.065;
+
+      seaLFO.connect(seaLFOGain);
+      seaLFOGain.connect(seaGain.gain);
+
+      seaSource.connect(filter);
+      filter.connect(seaGain);
+      seaGain.connect(ctx.destination);
+
+      seaSource.start();
+      seaLFO.start();
+
+      seaPlaying = true;
+
+      btn.textContent = "🌊 Sea ON";
+
+    } else {
+
+      seaSource.stop();
+      seaLFO.stop();
+
+      seaSource = null;
+      seaLFO = null;
+
+      seaPlaying = false;
+
+      btn.textContent = "🌊 Sea OFF";
+    }
+
+  } catch(error) {
+
+    btn.textContent = "🌊 Tap to retry";
+
+  }
+}
+
+
+/* ==================================
+   PLAYFUL NO BUTTON
+================================== */
+
+const noBtn = document.getElementById("noBtn");
+
+function moveNoButton() {
+
+  const rect = noBtn.getBoundingClientRect();
+
+  const maxX =
+    Math.max(5, window.innerWidth - rect.width - 10);
+
+  const maxY =
+    Math.max(5, window.innerHeight - rect.height - 10);
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.position = "fixed";
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  noBtn.style.zIndex = "30";
+}
+
+noBtn.addEventListener("pointerenter", moveNoButton);
+
+noBtn.addEventListener("touchstart", function(event) {
+
+  event.preventDefault();
+
+  moveNoButton();
+
+}, {passive:false});
+
+noBtn.addEventListener("click", sayNo);
+
+
+/* ==================================
+   YES RESPONSE
+================================== */
+
+function sayYes() {
+
+  clearInterval(slideshowTimer);
+
+  const result = document.getElementById("result");
+
+  result.style.display = "block";
+
+  result.innerHTML = `
+    🎉 YAYYYYY! ❤️🌊
+    <br><br>
+    What a beautiful answer!
+    <br>
+    Let's plan our Cox's Bazar adventure!
+    <br><br>
+    Sunset, ocean and lovely memories! 🌅💕
+  `;
+
+  noBtn.style.display = "none";
+
+  for(let i = 0; i < 35; i++) {
+
+    setTimeout(createParticle, i * 100);
+
+  }
+
+}
+
+
+/* ==================================
+   NO / NOT NOW RESPONSE
+================================== */
+
+function sayNo() {
+
+  clearInterval(slideshowTimer);
+
+  const result = document.getElementById("result");
+
+  result.style.display = "block";
+
+  result.innerHTML = `
+    That's completely okay! ❤️
+    <br><br>
+    Your choice matters.
+    <br>
+    We can plan another day if you wish. 🌊
+  `;
+
+  noBtn.style.position = "relative";
+
+  noBtn.style.left = "auto";
+  noBtn.style.top = "auto";
+
+}
+
+</script>
+
+</body>
+</html>
